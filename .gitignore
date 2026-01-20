@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Trained models (very large)
+src/backend/models/
+backend/models/
+models/
+
+# Large datasets
+data/
+data/**
+
+# Node / frontend
+node_modules/
+dist/
+
+# OS files
+.DS_Store
+
+# Env files
+.env
+.env.local

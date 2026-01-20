@@ -1,0 +1,28 @@
+version: "3.9"
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      - SOILSENSE_DATA=/data
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/Daily:/data/Daily:ro
+      - ./data/Hourly:/data/Hourly:ro
+      - models:/app/models
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        - VITE_API_BASE=http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  models: {}
