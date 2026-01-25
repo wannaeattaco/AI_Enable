@@ -1,4 +1,3 @@
-version: "3.9"
 services:
   backend:
     build:
@@ -9,8 +8,8 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./data/Daily:/data/Daily:ro
-      - ./data/Hourly:/data/Hourly:ro
+      - ../data/caf_sensors/Daily:/data/Daily:ro
+      - ../data/caf_sensors/Hourly:/data/Hourly:ro
       - models:/app/models
 
   frontend:

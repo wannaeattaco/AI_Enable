@@ -1,53 +1,62 @@
 import { useMemo } from 'react';
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import {
+  LineChart, Line, XAxis, YAxis, Tooltip,
+  ResponsiveContainer, Legend
+} from 'recharts';
 
 export default function ChartPanel({ historyRows, predRows, label, granularity }) {
+
   const data = useMemo(() => {
-    const allTimestamps = [
-      ...historyRows.map(r => new Date(r.timestamp)),
-      ...predRows.map(r => new Date(r.timestamp))
-    ];
-
-    const uniqueTimestamps = [...new Set(allTimestamps.map(ts => ts.getTime()))].sort((a, b) => a - b);
-
-    const historyMap = new Map(historyRows.map(r => [new Date(r.timestamp).getTime(), r.value]));
-    const predMap = new Map(predRows.map(r => [new Date(r.timestamp).getTime(), r.yhat]));
-
-    return uniqueTimestamps.map(tsMillis => {
-      const ts = new Date(tsMillis);
-      const tsLabel = granularity === 'hourly'
-        ? ts.toISOString().replace('T', ' ').slice(0, 16)
-        : ts.toISOString().slice(0, 10);
-
+    const historyData = historyRows.map(r => {
+      const ts = new Date(r.timestamp).getTime();
       return {
-        timestamp: ts.toISOString(),
-        tsLabel,
-        history: historyMap.has(tsMillis) ? historyMap.get(tsMillis) : null,
-        forecast: predMap.has(tsMillis) ? predMap.get(tsMillis) : null,
+        timestamp: ts,
+        history: r.value,
+        forecast: null
       };
     });
-  }, [historyRows, predRows, granularity]);
+
+    const forecastData = predRows.map(r => {
+      const ts = new Date(r.timestamp).getTime();
+      return {
+        timestamp: ts,
+        history: null,
+        forecast: r.yhat
+      };
+    });
+
+    return [...historyData, ...forecastData].sort(
+      (a, b) => a.timestamp - b.timestamp
+    );
+  }, [historyRows, predRows]);
 
   return (
     <div style={{ height: 420, width: '100%', minHeight: 420, minWidth: 300 }}>
       <ResponsiveContainer width="100%" height={420}>
         <LineChart data={data} margin={{ top: 10, right: 30, bottom: 20, left: 10 }}>
-          <XAxis 
-            dataKey="tsLabel" 
-            tick={{ fontSize: 11, fill: '#718096' }} 
+          
+          <XAxis
+            dataKey="timestamp"
+            type="number"
+            scale="time"
+            domain={['auto', 'auto']}
+            tick={{ fontSize: 11, fill: '#718096' }}
             stroke="#cbd5e0"
-            hide={false} 
-            angle={0} 
-            height={50} 
-            interval="preserveStartEnd" 
+            tickFormatter={(ts) =>
+              new Date(ts).toISOString().slice(0, 16).replace('T', ' ')
+            }
           />
-          <YAxis 
-            tick={{ fontSize: 11, fill: '#718096' }} 
+
+          <YAxis
+            tick={{ fontSize: 11, fill: '#718096' }}
             stroke="#cbd5e0"
           />
-          <Tooltip 
-            formatter={(v) => v?.toFixed ? v.toFixed(3) : v} 
-            labelFormatter={(l) => `Time: ${l}`}
+
+          <Tooltip
+            formatter={(v) => v?.toFixed ? v.toFixed(3) : v}
+            labelFormatter={(l) =>
+              `Time: ${new Date(Number(l)).toISOString().replace('T', ' ').slice(0, 16)}`
+            }
             contentStyle={{
               backgroundColor: 'white',
               border: '1px solid #e2e8f0',
@@ -55,30 +64,32 @@ export default function ChartPanel({ historyRows, predRows, label, granularity }
               boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)'
             }}
           />
-          <Legend 
-            wrapperStyle={{ paddingTop: '10px' }}
-            iconType="line"
-          />
+
+          <Legend wrapperStyle={{ paddingTop: '10px' }} iconType="line" />
+
           <Line
-            type="monotone"
+            type="linear"
             dataKey="history"
             name="Historical Data"
             stroke="#667eea"
-            strokeWidth={2.5}
+            strokeWidth={1}
             dot={false}
             isAnimationActive={false}
-            connectNulls={false}
+            connectNulls={true}
           />
+
           <Line
-            type="monotone"
+            type="linear"
             dataKey="forecast"
             name="AI Forecast"
             stroke="#48bb78"
-            strokeWidth={2.5}
+            strokeWidth={1}
             strokeDasharray="8 4"
             dot={false}
             isAnimationActive={false}
+            connectNulls={true}
           />
+
         </LineChart>
       </ResponsiveContainer>
     </div>

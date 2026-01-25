@@ -9,7 +9,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #667eea;
   min-height: 100vh;
   color: #2d3748;
 }
@@ -45,7 +45,6 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 input:hover, select:hover, textarea:hover {
@@ -54,7 +53,7 @@ input:hover, select:hover, textarea:hover {
 
 button {
   padding: 0.625rem 1.25rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #667eea;
   color: white;
   border: none;
   border-radius: 8px;
@@ -67,7 +66,6 @@ button {
 
 button:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
 
 button:active:not(:disabled) {
@@ -82,13 +80,8 @@ button:disabled {
 .card {
   background: white;
   border-radius: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.06);
   padding: 1.5rem;
   transition: box-shadow 0.2s;
-}
-
-.card:hover {
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
 .status-badge {
@@ -108,5 +101,4 @@ button:disabled {
 
 .secondary-button:hover:not(:disabled) {
   background: #f7fafc;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
 }

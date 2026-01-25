@@ -47,11 +47,11 @@ export default function IngestPanel({ onTrain, trainingStatus }) {
 
   return (
     <div className="card">
-      <h2 style={{ fontSize: '1.25rem', marginBottom: '1.25rem', color: '#2d3748' }}>📥 Add New Data</h2>
+      <h2 style={{ fontSize: '1.25rem', marginBottom: '1.25rem', color: '#2d3748' }}>Add New Data</h2>
       <form onSubmit={handleSubmit}>
         <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
           <div style={{ minWidth: 200 }}>
-            <label>📍 Location</label>
+            <label>Location</label>
             <select 
               value={location} 
               onChange={e => setLocation(e.target.value)}
@@ -61,7 +61,7 @@ export default function IngestPanel({ onTrain, trainingStatus }) {
             </select>
           </div>
           <div style={{ minWidth: 200 }}>
-            <label>🕒 Granularity</label>
+            <label>Granularity</label>
             <select 
               value={granularity} 
               onChange={e => setGranularity(e.target.value)}
@@ -72,7 +72,7 @@ export default function IngestPanel({ onTrain, trainingStatus }) {
           </div>
         </div>
         <div>
-          <label>📝 TSV Data (Tab-Separated Values)</label>
+          <label>TSV Data (Tab-Separated Values)</label>
           <textarea
             value={tsvText}
             onChange={e => setTsvText(e.target.value)}
@@ -82,10 +82,10 @@ export default function IngestPanel({ onTrain, trainingStatus }) {
         </div>
         <div style={{ marginTop: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
           <button type="submit" disabled={busy}>
-            {busy ? '⏳ Processing...' : '🚀 Ingest Data'}
+            {busy ? 'Processing...' : 'Ingest Data'}
           </button>
           <button type="button" disabled={busy} onClick={onTrain} className="secondary-button">
-            {busy ? '⏳ Training...' : '🧠 Retrain Model'}
+            {busy ? 'Training...' : 'Retrain Model'}
           </button>
           {status && (
             <div style={{ 

@@ -24,12 +24,10 @@ export default function App() {
   const [history, setHistory] = useState([]);
   const [preds, setPreds] = useState([]);
   const [trainingStatus, setTrainingStatus] = useState(null);
-  const [locationsLoaded, setLocationsLoaded] = useState(false);
 
   async function load() {
   const { granularity, location, variable, depth_cm, start, end } = state;
 
-  // Don't load if location is not set yet
   if (!location) return;
 
   setHistory([]);
@@ -41,10 +39,9 @@ export default function App() {
     histRes = await getData({ granularity, location, variable, depth_cm, start, end });
   } catch (err) {
     console.error("Failed to load history:", err);
-    return; // stop here if backend failed
+    return;
   }
 
-  // 🔒 safety check
   if (!histRes || !histRes.rows) {
     console.error("No rows returned:", histRes);
     return;
@@ -115,16 +112,6 @@ export default function App() {
         boxShadow: '0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.06)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ 
-            width: 48, 
-            height: 48, 
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-            borderRadius: 12,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '1.5rem'
-          }}>🌱</div>
           <div>
             <h1 style={{ fontSize: '1.875rem', color: '#1a202c', marginBottom: '0.25rem' }}>AI in Agriculture</h1>
             <p style={{ margin: 0, color: '#718096', fontSize: '0.9375rem' }}>Sensor Data Visualization & Forecasting</p>
@@ -140,7 +127,7 @@ export default function App() {
       {/* Actions & Stats */}
       <div className="card" style={{ marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <button onClick={load} style={{ flexShrink: 0 }}>🔄 Reload Data</button>
+          <button onClick={load} style={{ flexShrink: 0 }}>Reload Data</button>
           <div style={{ 
             padding: '0.5rem 1rem', 
             background: '#f7fafc', 
@@ -149,7 +136,7 @@ export default function App() {
             color: '#4a5568',
             border: '1px solid #e2e8f0'
           }}>
-            📊 <strong>{history.length}</strong> history points · <strong>{preds.length}</strong> forecast points
+            <strong>{history.length}</strong> history points · <strong>{preds.length}</strong> forecast points
           </div>
           {state.start && state.end && (
             <div style={{ 
@@ -160,7 +147,7 @@ export default function App() {
               color: '#4a5568',
               border: '1px solid #e2e8f0'
             }}>
-              📅 {state.start.replace('T', ' ')} → {state.end.replace('T', ' ')}
+              {state.start.replace('T', ' ')} → {state.end.replace('T', ' ')}
             </div>
           )}
         </div>

@@ -19,7 +19,6 @@ export default function Controls({ state, setState }) {
     getMeta()
       .then((data) => {
         setMeta(data);
-        // Set first location if none is set
         if (!location && data.locations && data.locations.length > 0) {
           setState(s => ({ ...s, location: data.locations[0] }));
         }
@@ -41,7 +40,7 @@ export default function Controls({ state, setState }) {
 
   return (
     <div>
-      <h3 style={{ fontSize: '1.125rem', marginBottom: '1rem', color: '#2d3748' }}>🎛️ Query Parameters</h3>
+      <h3 style={{ fontSize: '1.125rem', marginBottom: '1rem', color: '#2d3748' }}>Query Parameters</h3>
       <div style={{ 
         display: 'grid', 
         gap: '1rem', 
@@ -49,14 +48,14 @@ export default function Controls({ state, setState }) {
         alignItems: 'end' 
       }}>
         <div>
-          <label>🕒 Granularity</label>
+          <label>Granularity</label>
           <select value={granularity} onChange={handleGranularityChange}>
             <option value="hourly">Hourly</option>
             <option value="daily">Daily</option>
           </select>
         </div>
         <div>
-          <label>📍 Location</label>
+          <label>Location</label>
           <select value={location} onChange={e => setState(s => ({ ...s, location: e.target.value }))}>
             {loading && <option value={location}>{location}</option>}
             {!loading && meta.locations.length === 0 && <option value={location}>{location}</option>}
@@ -64,24 +63,24 @@ export default function Controls({ state, setState }) {
           </select>
         </div>
         <div>
-          <label>📊 Variable</label>
+          <label>Variable</label>
           <select value={variable} onChange={e => setState(s => ({ ...s, variable: e.target.value }))}>
             <option value="VW">VW (Volumetric Water)</option>
             <option value="T">T (Temperature)</option>
           </select>
         </div>
         <div>
-          <label>📏 Depth (cm)</label>
+          <label>Depth (cm)</label>
           <select value={depth_cm} onChange={e => setState(s => ({ ...s, depth_cm: parseInt(e.target.value) }))}>
             {meta.depths_cm.map(d => <option key={d} value={d}>{d} cm</option>)}
           </select>
         </div>
         <div>
-          <label>📅 Start Date</label>
+          <label>Start Date</label>
           <input type={dateType} value={start} onChange={e => setState(s => ({ ...s, start: e.target.value }))} />
         </div>
         <div>
-          <label>📅 End Date</label>
+          <label>End Date</label>
           <input type={dateType} value={end} onChange={e => setState(s => ({ ...s, end: e.target.value }))} />
         </div>
       </div>
